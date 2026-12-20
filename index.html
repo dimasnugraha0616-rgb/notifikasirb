@@ -1366,6 +1366,22 @@ body:not(.stat-card-layer-open) .wa-content > #selectionToolbar{display:none!imp
                                 <option value="installation_schedule">16. Personal — Jadwal Pemasangan</option>
                                 <option value="general_announcement">17. Siaran — Pengumuman Umum</option>
                                 <option value="customer_appreciation">18. Siaran — Apresiasi Pelanggan</option>
+                                <option value="new_installation">19. Personal — Instalasi / Pemasangan Baru</option>
+                                <option value="holiday_greeting">20. Siaran — Ucapan Hari Raya</option>
+                                <option value="billing_period_issued">21. Siaran — Tagihan Periode Baru</option>
+                                <option value="scam_warning">22. Siaran — Peringatan Penipuan</option>
+                                <option value="weather_disruption">23. Siaran — Gangguan Cuaca</option>
+                                <option value="power_outage">24. Siaran — Gangguan Listrik</option>
+                                <option value="network_optimization">25. Siaran — Peningkatan Jaringan</option>
+                                <option value="holiday_service_hours">26. Siaran — Jam Layanan Libur</option>
+                                <option value="technician_visit">27. Personal — Kedatangan Teknisi</option>
+                                <option value="isolir_warning">28. Personal — Peringatan Isolir</option>
+                                <option value="payment_partial">29. Personal — Pembayaran Sebagian</option>
+                                <option value="voucher_ready">30. Personal — Voucher Siap</option>
+                                <option value="service_move">31. Personal — Perpindahan Layanan</option>
+                                <option value="promo_offer">32. Siaran — Info Promo</option>
+                                <option value="customer_survey">33. Siaran — Survei Kepuasan</option>
+                                <option value="emergency_maintenance">34. Siaran — Pemeliharaan Darurat</option>
                             </select>
                         </div>
 
@@ -1664,7 +1680,17 @@ body:not(.stat-card-layer-open) .wa-content > #selectionToolbar{display:none!imp
                         <option value="recovery">7. Pemulihan Layanan</option>
                         <option value="service_stability">8. Layanan Kembali Stabil</option>
                         <option value="general_announcement">9. Pengumuman Umum RB HOME NET</option>
-                        <option value="customer_appreciation">10. Apresiasi Pelanggan</option>  
+                        <option value="customer_appreciation">10. Apresiasi Pelanggan</option>
+                        <option value="holiday_greeting">11. Ucapan Hari Raya</option>
+                        <option value="billing_period_issued">12. Tagihan Periode Baru</option>
+                        <option value="scam_warning">13. Peringatan Penipuan</option>
+                        <option value="weather_disruption">14. Gangguan Cuaca</option>
+                        <option value="power_outage">15. Gangguan Listrik</option>
+                        <option value="network_optimization">16. Peningkatan Jaringan</option>
+                        <option value="holiday_service_hours">17. Jam Layanan Libur</option>
+                        <option value="promo_offer">18. Info Promo</option>
+                        <option value="customer_survey">19. Survei Kepuasan</option>
+                        <option value="emergency_maintenance">20. Pemeliharaan Darurat</option>  
                     </select>  
                     <small style="display:block; margin-top:5px; color:var(--text-muted); font-size:11px;">Menggunakan <b>master template yang sama</b> dengan Composer Portal/Gateway. Template personal tidak ditampilkan di sini agar tidak mengirim placeholder pelanggan ke semua penerima.</small>  
                 </div>  
@@ -1755,6 +1781,21 @@ body:not(.stat-card-layer-open) .wa-content > #selectionToolbar{display:none!imp
         </div>  
     </div>  
 
+    <!-- MODAL SURVEI KEPUASAN -->
+    <div id="modalSurvey" class="modal-overlay">
+        <div class="modal-card" style="max-width:560px;">
+            <div class="modal-header">
+                <h3 style="font-size:16px;font-weight:800;"><i class="fas fa-star-half-stroke" style="color:var(--amber)"></i> Survei Kepuasan Pelanggan</h3>
+                <button type="button" class="modal-close" onclick="closeSurveyCenter()">&times;</button>
+            </div>
+            <p style="font-size:12.5px;color:var(--text-muted);line-height:1.6;margin-bottom:14px;">Menu permanen pusat survei. Halaman survei pelanggan tersedia lewat tombol unduh di bawah (upload ke hosting Anda, lalu survei yang masuk otomatis dipush ke Telegram).</p>
+            <div id="surveyStats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;"></div>
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="startSurveyCompose()"><i class="fas fa-paper-plane"></i> Kirim Survei via Composer</button>
+            <button type="button" class="btn btn-success" style="width:100%;margin-top:8px;" onclick="downloadSurveyPage()"><i class="fas fa-download"></i> Unduh Halaman Survei (survei.html)</button>
+            <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;" onclick="closeSurveyCenter()">Tutup</button>
+        </div>
+    </div>
+
     <!-- MODAL 4: RUNNING TEXT (MARQUEE) -->  
     <div id="modalMarquee" class="modal-overlay">  
         <div class="modal-card">  
@@ -1797,6 +1838,7 @@ body:not(.stat-card-layer-open) .wa-content > #selectionToolbar{display:none!imp
           <button class="wa-nav-btn" id="btnRetentionSettings" onclick="openRetentionModal()"><i class="fas fa-clock-rotate-left"></i><span>Retensi Pesan</span></button>
           <button class="wa-nav-btn orange" onclick="openMarqueeModal()"><i class="fas fa-scroll"></i><span>Running Text</span></button>
           <button class="wa-nav-btn primary" onclick="openCreateModal()"><i class="fas fa-pen"></i><span>Tulis Pesan Baru</span></button>
+          <button class="wa-nav-btn" onclick="openSurveyCenter()"><i class="fas fa-star-half-stroke"></i><span>Survei Kepuasan</span></button>
            <button class="wa-nav-btn" onclick="rbOpenPasswordModal()"><i class="fas fa-key"></i><span>Ganti Password</span></button>
            <button class="wa-nav-btn danger" onclick="rbLogout()"><i class="fas fa-right-from-bracket"></i><span>Keluar</span></button>
         </nav>
@@ -1868,6 +1910,7 @@ body:not(.stat-card-layer-open) .wa-content > #selectionToolbar{display:none!imp
       <button onclick="openMarqueeModal();toggleMobileMore()"><i class="fas fa-scroll"></i> Running Text</button>
       <button onclick="toggleTheme();toggleMobileMore()"><i class="fas fa-moon"></i> Tema</button>
       <button onclick="openCreateModal();toggleMobileMore()"><i class="fas fa-pen"></i> Tulis Pesan</button>
+      <button onclick="openSurveyCenter();toggleMobileMore()"><i class="fas fa-star-half-stroke"></i> Survei Kepuasan</button>
        <button onclick="rbOpenPasswordModal();toggleMobileMore()"><i class="fas fa-key"></i> Ganti Password</button>
        <button onclick="rbLogout();toggleMobileMore()"><i class="fas fa-right-from-bracket"></i> Keluar</button>
     </div>
@@ -2555,30 +2598,122 @@ function startLiveAdminChatPolling(){
         }  
     }  
       
+    // ===== RESOLVER PLACEHOLDER TEMPLATE (v2.9) =====
+    // Mengisi {nama}, {id_pelanggan}, {nomor_wa}, {alamat}, {paket}, {kecepatan},
+    // {periode}, {jatuh_tempo}, {total_tagihan}, {sisa_tagihan}, {tanggal}, {jam}, {link_portal}.
+    const TEMPLATE_MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    function templateRupiah(n) { return 'Rp' + new Intl.NumberFormat('id-ID').format(Number(n) || 0); }
+    function templatePeriode(iso) {
+        const parts = String(iso || '').split('-');
+        if (parts.length < 2) return String(iso || '-');
+        const m = parseInt(parts[1], 10);
+        return (TEMPLATE_MONTHS[m - 1] || parts[1]) + ' ' + parts[0];
+    }
+    function templateTanggal(iso) {
+        const parts = String(iso || '').slice(0, 10).split('-');
+        if (parts.length < 3) return String(iso || '-');
+        const m = parseInt(parts[1], 10);
+        return parseInt(parts[2], 10) + ' ' + (TEMPLATE_MONTHS[m - 1] || parts[1]) + ' ' + parts[0];
+    }
+    function templateTambahBulan(iso) {
+        const parts = String(iso || '').slice(0, 10).split('-');
+        if (parts.length < 3) return '-';
+        let y = parseInt(parts[0], 10), m = parseInt(parts[1], 10) + 1, d = parseInt(parts[2], 10);
+        if (m > 12) { m = 1; y++; }
+        const dim = new Date(y, m, 0).getDate();
+        return y + '-' + String(m).padStart(2, '0') + '-' + String(Math.min(d, dim)).padStart(2, '0');
+    }
+    function getTemplateCustomerData(customer) {
+        const customers = Array.isArray(activeDatabase?.customers) ? activeDatabase.customers : [];
+        let c = customer && typeof customer === 'object' ? customer : null;
+        const wantedId = String((c && c.id) || customer || '').trim();
+        if (wantedId) {
+            const full = customers.find(x => String(x.id || '').trim() === wantedId);
+            if (full) c = full;
+        }
+        c = c || {};
+        const cid = String(c.id || wantedId || '').trim();
+        const invoices = (Array.isArray(activeDatabase?.invoices) ? activeDatabase.invoices : []).filter(inv => inv && String(inv.customerId) === cid);
+        const payments = Array.isArray(activeDatabase?.payments) ? activeDatabase.payments : [];
+        let total = 0, paid = 0;
+        invoices.forEach(inv => {
+            const invTotal = Math.max(0, (Number(inv.amount) || 0) - (Number(inv.discount) || 0));
+            const paidFor = payments.filter(p => String(p.invoiceId) === String(inv.id)).reduce((a, b) => a + (Number(b.amount) || 0), 0);
+            total += invTotal;
+            paid += paidFor;
+        });
+        const sisa = Math.max(0, total - paid);
+        const primary = invoices.slice().sort((a, b) => String(a.dueDate || a.month || '9999').localeCompare(String(b.dueDate || b.month || '9999')))[0] || {};
+        // Tagihan sekali bayar (add-on / pemasangan) milik pelanggan ini.
+        const onceInvoices = invoices.filter(inv => /sekali\s*bayar|add-?on/i.test(String(inv.status || '') + ' ' + String(inv.desc || '')));
+        const onceTotal = onceInvoices.reduce((a, inv) => a + Math.max(0, (Number(inv.amount) || 0) - (Number(inv.discount) || 0)), 0);
+        const onceItems = onceInvoices.map(inv => String(inv.desc || inv.status || '-').replace(/^Sekali Bayar \(Add-on:\s*/, '').replace(/\)$/, '').trim()).filter(Boolean).join(', ');
+        return {
+            '{nama}': String(c.name || '-'),
+            '{id_pelanggan}': cid || '-',
+            '{nomor_wa}': String(c.phone || '-'),
+            '{alamat}': String(c.address || '-'),
+            '{paket}': String(c.package || '-'),
+            '{kecepatan}': String(c.speed || '-'),
+            '{periode}': primary.month ? templatePeriode(primary.month) : (primary.dueDate ? templatePeriode(String(primary.dueDate).slice(0, 7)) : '-'),
+            '{jatuh_tempo}': primary.dueDate ? templateTanggal(primary.dueDate) : '-',
+            '{total_tagihan}': templateRupiah(total),
+            '{sisa_tagihan}': templateRupiah(sisa),
+            '{aktif_sampai}': primary.dueDate ? templateTanggal(templateTambahBulan(primary.dueDate)) : '-',
+            '{tagihan_sekali_bayar}': templateRupiah(onceTotal),
+            '{item_sekali_bayar}': onceItems || '-',
+            '{link_portal}': 'https://sahabatrb.myrbhome.my.id/'
+        };
+    }
+    function resolveTemplatePlaceholders(text, customer) {
+        let out = String(text || '');
+        const data = getTemplateCustomerData(customer);
+        Object.keys(data).forEach(k => { out = out.split(k).join(data[k]); });
+        const now = new Date();
+        out = out.split('{tanggal}').join(now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }));
+        out = out.split('{jam}').join(now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB');
+        return out;
+    }
+
     // MASTER TEMPLATE PESAN — dipakai bersama oleh Composer Portal, Gateway WhatsApp, dan mode Pesan Siaran.
     // broadcastSafe=true berarti aman dipakai sebagai satu pesan yang sama untuk semua penerima.
     // Placeholder pelanggan ({nama}, {id_pelanggan}) hanya dipakai untuk pesan personal/gateway per pelanggan.
     const MESSAGE_TEMPLATES = {
-        billing: { title: "Pemberitahuan Tagihan Layanan Internet", body: "Halo Bpk/Ibu {nama} ({id_pelanggan}), kami informasikan bahwa tagihan internet Anda sudah terbit. Mohon lakukan pembayaran sebelum tanggal jatuh tempo agar kenyamanan koneksi internet Anda tetap terjaga. Terima kasih atas kepercayaannya.", broadcastSafe: false },
-        billing_reminder: { title: "Pengingat Pembayaran Tagihan Internet", body: "Yth. Pelanggan RB HOME NET, kami mengingatkan bahwa pembayaran tagihan internet periode berjalan akan segera jatuh tempo. Mohon melakukan pembayaran sesuai jadwal agar layanan tetap aktif dan tidak mengalami gangguan administrasi. Terima kasih.", broadcastSafe: true },
-        billing_overdue: { title: "Pemberitahuan Tagihan Belum Dibayar", body: "Yth. Pelanggan RB HOME NET, berdasarkan data administrasi kami terdapat tagihan layanan internet yang belum tercatat sebagai pembayaran. Mohon segera melakukan pengecekan dan pembayaran agar layanan tetap dapat digunakan tanpa kendala. Jika pembayaran sudah dilakukan, abaikan pesan ini atau kirimkan bukti pembayaran kepada admin.", broadcastSafe: true },
-        payment_info: { title: "Informasi Pembayaran RB HOME NET", body: "Yth. Pelanggan RB HOME NET, pembayaran layanan internet dapat dilakukan melalui metode pembayaran yang telah diinformasikan oleh admin. Setelah melakukan pembayaran, mohon simpan bukti transaksi dan lakukan konfirmasi apabila diperlukan. Terima kasih.", broadcastSafe: true },
-        paid: { title: "Konfirmasi Pembayaran Diterima / Lunas", body: "Terima kasih Bpk/Ibu {nama} ({id_pelanggan}). Pembayaran tagihan internet Anda telah kami terima dan diverifikasi LUNAS pada {tanggal}. Layanan internet Anda aktif penuh untuk periode berjalan. Selamat menikmati koneksi RB HOME NET.", broadcastSafe: false },
-        payment_pending: { title: "Konfirmasi Pembayaran Sedang Diverifikasi", body: "Halo Bpk/Ibu {nama}, konfirmasi pembayaran Anda sudah kami terima. Pembayaran saat ini sedang dalam proses verifikasi oleh admin RB HOME NET. Mohon menunggu informasi berikutnya dan terima kasih atas kesabarannya.", broadcastSafe: false },
-        mass_outage: { title: "Pemberitahuan Gangguan Massal", body: "Diberitahukan kepada seluruh pelanggan RB HOME NET bahwa saat ini terdeteksi kendala teknis massal pada jalur utama transmisi. Tim teknisi kami sedang melakukan penanganan darurat secara intensif. Mohon maaf atas ketidaknyamanan yang terjadi. Informasi pemulihan akan kami sampaikan setelah kondisi jaringan kembali stabil.", broadcastSafe: true },
-        network_issue: { title: "Informasi Gangguan Koneksi / Fiber Cut", body: "Diberitahukan kepada pelanggan RB HOME NET bahwa terdapat indikasi gangguan koneksi (LOS / Fiber Cut) yang mempengaruhi sebagian area distribusi. Teknisi lapangan telah dikerahkan untuk proses penelusuran dan perbaikan kabel fiber. Koneksi akan dipulihkan secara bertahap setelah pekerjaan selesai. Mohon maaf atas ketidaknyamanannya.", broadcastSafe: true },
-        maintenance: { title: "Pemberitahuan Pemeliharaan Sistem & Jaringan", body: "Kepada Pelanggan Setia RB HOME NET, akan dilakukan agenda pemeliharaan sistem dan peningkatan kapasitas jaringan (maintenance) pada {tanggal} pukul 01:00 - 04:00 WIB. Selama proses pemeliharaan, koneksi internet berpotensi mengalami penurunan performa atau terputus sementara. Mohon pengertiannya demi kualitas layanan yang lebih baik.", broadcastSafe: true },
-        recovery: { title: "Informasi Pemulihan Layanan", body: "Yth. Pelanggan RB HOME NET, kami informasikan bahwa proses penanganan gangguan telah selesai dan layanan internet berangsur kembali normal. Apabila koneksi di lokasi Anda masih mengalami kendala, silakan restart perangkat modem/ONT dan router. Jika kendala tetap terjadi, silakan hubungi admin untuk pemeriksaan lebih lanjut.", broadcastSafe: true },
-        service_stability: { title: "Informasi Layanan Kembali Stabil", body: "Yth. Pelanggan RB HOME NET, layanan internet saat ini telah kembali stabil setelah dilakukan penanganan teknis. Kami mohon maaf atas gangguan yang terjadi dan terima kasih atas kesabaran serta pengertiannya.", broadcastSafe: true },
-        service_suspension: { title: "Pemberitahuan Status Layanan", body: "Halo Bpk/Ibu {nama}, kami informasikan bahwa layanan internet Anda saat ini berstatus nonaktif sesuai data administrasi. Silakan melakukan pengecekan tagihan atau menghubungi admin RB HOME NET untuk informasi lebih lanjut mengenai status layanan.", broadcastSafe: false },
-        service_reactivation: { title: "Konfirmasi Layanan Aktif Kembali", body: "Halo Bpk/Ibu {nama}, layanan internet Anda telah diaktifkan kembali. Silakan lakukan pengecekan koneksi. Jika koneksi belum normal, mohon hubungi admin RB HOME NET agar dapat dilakukan pemeriksaan lebih lanjut.", broadcastSafe: false },
-        package_change: { title: "Informasi Perubahan Paket Layanan", body: "Halo Bpk/Ibu {nama}, permintaan perubahan paket layanan Anda telah kami terima dan sedang diproses oleh tim RB HOME NET. Informasi mengenai hasil perubahan paket akan kami sampaikan setelah proses selesai. Terima kasih.", broadcastSafe: false },
-        package_upgrade: { title: "Informasi Upgrade Paket Internet", body: "Halo Bpk/Ibu {nama}, permintaan upgrade paket internet Anda telah kami terima. Tim RB HOME NET akan melakukan pengecekan ketersediaan dan proses administrasi terlebih dahulu. Kami akan memberikan informasi lanjutan setelah proses selesai.", broadcastSafe: false },
-        installation_schedule: { title: "Informasi Jadwal Pemasangan", body: "Halo Bpk/Ibu {nama}, kami informasikan bahwa jadwal pemasangan layanan internet RB HOME NET telah diproses. Tim teknisi akan melakukan koordinasi terkait waktu kunjungan dan kebutuhan pemasangan. Mohon memastikan lokasi dapat diakses pada jadwal yang telah disepakati.", broadcastSafe: false },
-        general_announcement: { title: "Pemberitahuan RB HOME NET", body: "Yth. Pelanggan RB HOME NET, kami menyampaikan informasi penting terkait layanan internet. Mohon memperhatikan informasi dari admin dan menghubungi kontak resmi RB HOME NET apabila membutuhkan bantuan atau klarifikasi lebih lanjut. Terima kasih atas kepercayaan Anda.", broadcastSafe: true },
-        customer_appreciation: { title: "Terima Kasih Pelanggan RB HOME NET", body: "Yth. Pelanggan RB HOME NET, terima kasih atas kepercayaan dan dukungan Anda selama menggunakan layanan kami. Kami akan terus berupaya menjaga kualitas koneksi dan pelayanan agar semakin baik. Terima kasih telah menjadi bagian dari RB HOME NET.", broadcastSafe: true }
+        billing: { title: "PEMBERITAHUAN TAGIHAN INTERNET", broadcastSafe: false, body: "PEMBERITAHUAN TAGIHAN INTERNET\n\nSahabat RB,\n\nKami informasikan bahwa tagihan internet Anda telah terbit. Mohon lakukan pembayaran sebelum tanggal jatuh tempo agar layanan tetap aktif dan terhindar dari isolir otomatis.\n\nDETAIL TAGIHAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPaket Layanan : {paket}\nPeriode : {periode}\nJatuh Tempo : {jatuh_tempo}\nTotal Tagihan : {total_tagihan}\nSisa Tagihan : {sisa_tagihan}\n━━━━━━━━━━━━━━━━\n\nUntuk melihat detail tagihan dan informasi layanan, kunjungi Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nJika sudah melakukan pembayaran, mohon abaikan pesan ini.\n\nTerima kasih atas kepercayaan Anda menggunakan layanan RB Home Net.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        billing_reminder: { title: "PENGINGAT PEMBAYARAN RB HOME NET", broadcastSafe: true, body: "PENGINGAT PEMBAYARAN RB HOME NET\n\nSahabat RB,\n\nKami mengingatkan bahwa tagihan internet Anda akan segera jatuh tempo. Mohon segera lakukan pembayaran agar layanan tetap aktif tanpa gangguan administrasi.\n\nINFORMASI PEMBAYARAN\n━━━━━━━━━━━━━━━━\nPembayaran dapat dilakukan melalui:\n• Transfer bank / Virtual Account\n• QRIS (scan pada invoice)\n• Datang langsung ke kantor RB Home Net\n━━━━━━━━━━━━━━━━\n\nCek detail tagihan Anda di Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nJika Anda sudah melakukan pembayaran, mohon abaikan pesan ini atau kirimkan bukti pembayaran kepada admin.\n\nTerima kasih.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        billing_overdue: { title: "TAGIHAN BELUM DIBAYAR RB HOME NET", broadcastSafe: true, body: "TAGIHAN BELUM DIBAYAR RB HOME NET\n\nSahabat RB,\n\nBerdasarkan data administrasi kami, terdapat tagihan layanan internet yang belum tercatat sebagai pembayaran dan telah melewati jatuh tempo.\n\nPERHATIAN\n━━━━━━━━━━━━━━━━\nLayanan dapat diisolir otomatis apabila tagihan belum diselesaikan.\n━━━━━━━━━━━━━━━━\n\nSilakan cek detail tagihan Anda di Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nJika pembayaran sudah dilakukan, abaikan pesan ini atau kirimkan bukti pembayaran kepada admin agar status tagihan diperbarui.\n\nTerima kasih atas pengertiannya.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        payment_info: { title: "INFORMASI PEMBAYARAN RB HOME NET", broadcastSafe: true, body: "INFORMASI PEMBAYARAN RB HOME NET\n\nSahabat RB,\n\nBerikut informasi metode pembayaran layanan internet RB Home Net.\n\nMETODE PEMBAYARAN\n━━━━━━━━━━━━━━━━\n• Transfer bank / Virtual Account\n• QRIS (scan pada invoice)\n• Pembayaran langsung di kantor RB Home Net\n━━━━━━━━━━━━━━━━\n\nSetelah melakukan pembayaran, mohon simpan bukti transaksi dan kirimkan konfirmasi kepada admin apabila diperlukan.\n\nDetail tagihan tersedia di Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nTerima kasih.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        paid: { title: "KONFIRMASI PEMBAYARAN DITERIMA", broadcastSafe: false, body: "KONFIRMASI PEMBAYARAN DITERIMA\n\nSahabat RB,\n\nTerima kasih, pembayaran Anda telah kami terima dan diverifikasi.\n\nDETAIL PEMBAYARAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPaket Layanan : {paket}\nPeriode : {periode}\nStatus : LUNAS\nTanggal : {tanggal}\n━━━━━━━━━━━━━━━━\n\nUntuk lebih detail terkait pembayaran dan layanan, silahkan klik link dibawah ini, login menggunakan nomor WA ini :\n\nhttps://sahabatrb.myrbhome.my.id/\n\n\n✅ Layanan sudah aktif dan dapat digunakan sampai dengan {aktif_sampai}\n✳️ Jika internet belum terhubung silahkan matikan dan hidupkan kembali Modem/ONT\n\nSelamat menikmati koneksi RB HOME NET\n\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        payment_pending: { title: "PEMBAYARAN SEDANG DIVERIFIKASI", broadcastSafe: false, body: "PEMBAYARAN SEDANG DIVERIFIKASI\n\nSahabat RB,\n\nKonfirmasi pembayaran Anda sudah kami terima dan saat ini sedang dalam proses verifikasi oleh admin.\n\nSTATUS PEMBAYARAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : MENUNGGU VERIFIKASI\n━━━━━━━━━━━━━━━━\n\nMohon menunggu informasi berikutnya. Kami akan menghubungi Anda setelah proses verifikasi selesai.\n\nTerima kasih atas kesabarannya.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        mass_outage: { title: "PEMBERITAHUAN GANGGUAN MASSAL", broadcastSafe: true, body: "PEMBERITAHUAN GANGGUAN MASSAL\n\nSahabat RB,\n\nDiberitahukan bahwa saat ini terdeteksi kendala teknis massal pada jalur utama jaringan RB Home Net. Tim teknisi sedang melakukan penanganan darurat secara intensif.\n\nINFORMASI GANGGUAN\n━━━━━━━━━━━━━━━━\nStatus : PENANGANAN DARURAT\nWaktu : {tanggal} {jam}\nArea : seluruh layanan terdampak\nDampak : Sebagian layanan dapat terganggu atau terputus sementara\n━━━━━━━━━━━━━━━━\n\nMohon maaf atas ketidaknyamanannya. Informasi pemulihan akan kami sampaikan setelah jaringan kembali stabil.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        network_issue: { title: "INFORMASI GANGGUAN JARINGAN / FIBER CUT", broadcastSafe: true, body: "INFORMASI GANGGUAN JARINGAN / FIBER CUT\n\nSahabat RB,\n\nTerdapat indikasi gangguan koneksi (LOS / Fiber Cut) yang mempengaruhi sebagian area distribusi RB Home Net.\n\nINFORMASI GANGGUAN\n━━━━━━━━━━━━━━━━\nJenis : Fiber Cut / LOS\nArea : sebagian wilayah distribusi\nStatus : TEKNISI DI LAPANGAN\nWaktu : {tanggal} {jam}\n━━━━━━━━━━━━━━━━\n\nTim teknisi telah dikerahkan untuk penelusuran dan perbaikan kabel fiber. Koneksi akan dipulihkan secara bertahap setelah pekerjaan selesai.\n\nMohon maaf atas ketidaknyamanannya.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        maintenance: { title: "PEMBERITAHUAN PEMELIHARAAN JARINGAN", broadcastSafe: true, body: "PEMBERITAHUAN PEMELIHARAAN JARINGAN\n\nSahabat RB,\n\nAkan dilakukan pemeliharaan sistem dan peningkatan kapasitas jaringan RB Home Net.\n\nJADWAL PEMELIHARAAN\n━━━━━━━━━━━━━━━━\nDiberitahukan : {tanggal} {jam}\nPerkiraan durasi : 3 jam\nDampak : Koneksi berpotensi menurun atau terputus sementara\n━━━━━━━━━━━━━━━━\n\nSelama proses pemeliharaan, layanan internet mungkin tidak tersedia sementara. Mohon pengertiannya demi kualitas layanan yang lebih baik.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        recovery: { title: "PEMULIHAN SETELAH GANGGUAN", broadcastSafe: true, body: "PEMULIHAN SETELAH GANGGUAN\n\nSahabat RB,\n\nGangguan pada jaringan Anda telah kami tangani dan koneksi telah dipulihkan.\n\nSTATUS PEMULIHAN\n━━━━━━━━━━━━━━━━\nStatus : DIPULIHKAN\nWaktu : {tanggal} {jam}\nJika masih bermasalah : restart Modem/ONT lalu router\n━━━━━━━━━━━━━━━━\n\nJika kendala berlanjut, laporkan melalui Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        service_stability: { title: "MONITORING STABILITAS LAYANAN", broadcastSafe: true, body: "MONITORING STABILITAS LAYANAN\n\nSahabat RB,\n\nSetelah pemulihan, tim kami terus memantau stabilitas layanan. Koneksi Anda saat ini tercatat stabil.\n\nSTATUS LAYANAN\n━━━━━━━━━━━━━━━━\nStatus : STABIL\nPemantauan : Berkelanjutan\nWaktu : {tanggal} {jam}\n━━━━━━━━━━━━━━━━\n\nApabila Anda masih merasakan gangguan, laporkan melalui Portal agar dapat kami periksa kembali.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        service_suspension: { title: "PEMBERITAHUAN STATUS LAYANAN", broadcastSafe: false, body: "PEMBERITAHUAN STATUS LAYANAN\n\nSahabat RB,\n\nKami informasikan bahwa layanan internet Anda saat ini berstatus NONAKTIF sesuai data administrasi.\n\nSTATUS LAYANAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPaket Layanan : {paket}\nStatus : NONAKTIF / ISOLIR\n━━━━━━━━━━━━━━━━\n\nSilakan lakukan pengecekan tagihan melalui Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\natau hubungi admin RB Home Net untuk informasi aktivasi kembali.\n\nTerima kasih.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        service_reactivation: { title: "KONFIRMASI LAYANAN AKTIF KEMBALI", broadcastSafe: false, body: "KONFIRMASI LAYANAN AKTIF KEMBALI\n\nSahabat RB,\n\nLayanan internet Anda telah kami aktifkan kembali.\n\nSTATUS LAYANAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPaket Layanan : {paket}\nStatus : AKTIF KEMBALI\n━━━━━━━━━━━━━━━━\n\nSilakan lakukan pengecekan koneksi. Jika koneksi belum normal, hubungi admin RB Home Net agar dapat dilakukan pemeriksaan lebih lanjut.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        package_change: { title: "INFORMASI PERUBAHAN PAKET LAYANAN", broadcastSafe: false, body: "INFORMASI PERUBAHAN PAKET LAYANAN\n\nSahabat RB,\n\nPermintaan perubahan paket layanan Anda telah kami terima dan sedang diproses oleh tim RB Home Net.\n\nDETAIL PERMINTAAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPaket Saat Ini : {paket}\nStatus : DIPROSES\n━━━━━━━━━━━━━━━━\n\nInformasi hasil perubahan paket akan kami sampaikan setelah proses selesai. Terima kasih.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        package_upgrade: { title: "INFORMASI UPGRADE PAKET INTERNET", broadcastSafe: false, body: "INFORMASI UPGRADE PAKET INTERNET\n\nSahabat RB,\n\nPermintaan upgrade paket internet Anda telah kami terima. Tim RB Home Net akan melakukan pengecekan ketersediaan dan proses administrasi terlebih dahulu.\n\nDETAIL PERMINTAAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPaket Saat Ini : {paket}\nStatus : MENUNGGU PROSES\n━━━━━━━━━━━━━━━━\n\nKami akan memberikan informasi lanjutan setelah proses selesai. Terima kasih.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        installation_schedule: { title: "INFORMASI JADWAL PEMASANGAN", broadcastSafe: false, body: "INFORMASI JADWAL PEMASANGAN\n\nSahabat RB,\n\nJadwal pemasangan layanan internet RB Home Net Anda telah diproses.\n\nDETAIL PEMASANGAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPaket Layanan : {paket}\nAlamat : {alamat}\nStatus : DIJADWALKAN\n━━━━━━━━━━━━━━━━\n\nTim teknisi akan melakukan koordinasi terkait waktu kunjungan dan kebutuhan pemasangan. Mohon pastikan lokasi dapat diakses pada jadwal yang disepakati.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        general_announcement: { title: "PEMBERITAHUAN RB HOME NET", broadcastSafe: true, body: "PEMBERITAHUAN RB HOME NET\n\nSahabat RB,\n\nKami menyampaikan informasi penting terkait layanan internet RB Home Net.\n\nINFORMASI\n━━━━━━━━━━━━━━━━\nMohon perhatikan informasi dari admin dan hubungi kontak resmi RB Home Net apabila membutuhkan bantuan atau klarifikasi lebih lanjut.\n━━━━━━━━━━━━━━━━\n\nPortal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nTerima kasih atas kepercayaan Anda.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        customer_appreciation: { title: "TERIMA KASIH PELANGGAN RB HOME NET", broadcastSafe: true, body: "TERIMA KASIH PELANGGAN RB HOME NET\n\nSahabat RB,\n\nTerima kasih atas kepercayaan dan dukungan Anda selama menggunakan layanan RB Home Net. Kami akan terus berupaya menjaga kualitas koneksi dan pelayanan agar semakin baik.\n\nSalam hangat dari kami semua di RB Home Net.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        new_installation: { title: "INSTALASI / PEMASANGAN BARU", broadcastSafe: false, body: "INSTALASI / PEMASANGAN BARU\n\nSahabat RB,\n\nTerima kasih telah berlangganan RB Home Net. Berikut informasi pemasangan layanan baru Anda.\n\nDETAIL PEMASANGAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPaket Layanan : {paket}\nAlamat : {alamat}\nBiaya Pemasangan : {tagihan_sekali_bayar}\nRincian : {item_sekali_bayar}\n━━━━━━━━━━━━━━━━\n\nSelamat! Layanan RB Home Net Anda telah berhasil terpasang dan siap digunakan. Terima kasih telah mempercayakan kebutuhan internet Anda kepada kami.\n\nUntuk melihat detail layanan, kunjungi Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        holiday_greeting: { title: "UCAPAN HARI RAYA RB HOME NET", broadcastSafe: true, body: "UCAPAN HARI RAYA RB HOME NET\n\nSahabat RB,\n\nKami segenap keluarga besar RB Home Net mengucapkan selamat merayakan hari besar. Semoga kebahagiaan menyertai Anda dan keluarga.\n\nINFORMASI LAYANAN\n━━━━━━━━━━━━━━━━\nLayanan internet tetap berjalan seperti biasa.\nCustomer Service tersedia untuk bantuan teknis.\n━━━━━━━━━━━━━━━━\n\nPortal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nTerima kasih atas kepercayaan Anda.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        billing_period_issued: { title: "TAGIHAN PERIODE BARU TERBIT", broadcastSafe: true, body: "TAGIHAN PERIODE BARU TERBIT\n\nSahabat RB,\n\nTagihan internet periode baru telah diterbitkan.\n\nINFORMASI TAGIHAN\n━━━━━━━━━━━━━━━━\nPeriode : Bulan berjalan\nWaktu : {tanggal} {jam}\nPembayaran : Transfer bank / Virtual Account / QRIS\n━━━━━━━━━━━━━━━━\n\nSilakan cek detail tagihan Anda melalui Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nJika sudah melakukan pembayaran, mohon abaikan pesan ini atau kirimkan bukti pembayaran kepada admin.\n\nTerima kasih.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        scam_warning: { title: "PERINGATAN PENIPUAN", broadcastSafe: true, body: "PERINGATAN PENIPUAN\n\nSahabat RB,\n\nKami mengimbau untuk berhati-hati terhadap penipuan yang mengatasnamakan RB Home Net.\n\nIMBAUAN KEAMANAN\n━━━━━━━━━━━━━━━━\n• RB Home Net TIDAK pernah meminta OTP, PIN, atau password.\n• Pembayaran hanya melalui rekening / QRIS resmi RB Home Net.\n• Jangan klik link mencurigakan dari nomor tidak dikenal.\n• Jangan memberikan kode voucher kepada orang lain.\n━━━━━━━━━━━━━━━━\n\nPastikan komunikasi resmi melalui Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nTerima kasih atas kewaspadaan Anda.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        weather_disruption: { title: "INFORMASI GANGGUAN AKIBAT CUACA", broadcastSafe: true, body: "INFORMASI GANGGUAN AKIBAT CUACA\n\nSahabat RB,\n\nKondisi cuaca ekstrem saat ini berpotensi memengaruhi jaringan internet di sebagian area layanan.\n\nINFORMASI GANGGUAN\n━━━━━━━━━━━━━━━━\nPenyebab : Cuaca ekstrem\nStatus : Pemantauan & penanganan\nWaktu : {tanggal} {jam}\nDampak : Koneksi dapat tidak stabil atau terputus sementara\n━━━━━━━━━━━━━━━━\n\nTim kami akan melakukan pemulihan secepat mungkin setelah kondisi dinyatakan aman.\n\nMohon maaf atas ketidaknyamanannya.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        power_outage: { title: "INFORMASI GANGGUAN LISTRIK", broadcastSafe: true, body: "INFORMASI GANGGUAN LISTRIK\n\nSahabat RB,\n\nTerdapat gangguan pasokan listrik yang memengaruhi perangkat jaringan di sebagian area layanan.\n\nINFORMASI GANGGUAN\n━━━━━━━━━━━━━━━━\nPenyebab : Gangguan listrik\nStatus : Menunggu pemulihan pasokan listrik\nWaktu : {tanggal} {jam}\nDampak : Layanan internet terputus sementara\n━━━━━━━━━━━━━━━━\n\nLayanan akan kembali otomatis setelah pasokan listrik pulih. Terima kasih atas pengertiannya.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        network_optimization: { title: "PENINGKATAN KAPASITAS JARINGAN", broadcastSafe: true, body: "PENINGKATAN KAPASITAS JARINGAN\n\nSahabat RB,\n\nKami telah melakukan optimalisasi dan peningkatan kapasitas jaringan RB Home Net demi kualitas layanan yang lebih baik.\n\nINFORMASI\n━━━━━━━━━━━━━━━━\nStatus : Selesai\nWaktu : {tanggal} {jam}\nManfaat : Koneksi lebih stabil dan cepat\n━━━━━━━━━━━━━━━━\n\nApabila Anda merasakan kendala, silakan restart modem/ONT dan router, atau hubungi admin melalui Portal:\nhttps://sahabatrb.myrbhome.my.id/\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        holiday_service_hours: { title: "JAM LAYANAN HARI LIBUR", broadcastSafe: true, body: "JAM LAYANAN HARI LIBUR\n\nSahabat RB,\n\nSehubungan dengan hari libur nasional, jam operasional CS dan kantor RB Home Net menyesuaikan.\n\nJAM LAYANAN\n━━━━━━━━━━━━━━━━\nTanggal : {tanggal}\nKantor CS : 08.00 - 12.00 WIB\nLayanan internet : Tetap berjalan 24 jam\nPortal Pelanggan : Selalu tersedia online\n━━━━━━━━━━━━━━━━\n\nUntuk bantuan, kunjungi Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        technician_visit: { title: "KEDATANGAN TEKNISI", broadcastSafe: false, body: "KEDATANGAN TEKNISI\n\nSahabat RB,\n\nTeknisi RB Home Net akan melakukan kunjungan ke lokasi Anda.\n\nDETAIL KUNJUNGAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nAlamat : {alamat}\nTujuan : Pemeriksaan / pemasangan\nStatus : DIJADWALKAN\n━━━━━━━━━━━━━━━━\n\nMohon pastikan lokasi dapat diakses saat teknisi datang. Terima kasih atas kerja samanya.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        isolir_warning: { title: "PERINGATAN ISOLIR LAYANAN", broadcastSafe: false, body: "PERINGATAN ISOLIR LAYANAN\n\nSahabat RB,\n\nTagihan Anda telah melewati jatuh tempo. Layanan akan diisolir otomatis apabila belum dilakukan pembayaran.\n\nDETAIL TAGIHAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPeriode : {periode}\nJatuh Tempo : {jatuh_tempo}\nSisa Tagihan : {sisa_tagihan}\n━━━━━━━━━━━━━━━━\n\nSegera lakukan pembayaran atau hubungi admin melalui Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nTerima kasih.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        payment_partial: { title: "PEMBAYARAN SEBAGIAN DITERIMA", broadcastSafe: false, body: "PEMBAYARAN SEBAGIAN DITERIMA\n\nSahabat RB,\n\nPembayaran Anda telah kami terima sebagian. Terima kasih atas itikad baiknya.\n\nDETAIL PEMBAYARAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nTotal Tagihan : {total_tagihan}\nSisa Tagihan : {sisa_tagihan}\nStatus : BELUM LUNAS\nWaktu : {tanggal} {jam}\n━━━━━━━━━━━━━━━━\n\nSisa tagihan dapat dibayarkan melalui Portal Pelanggan:\nhttps://sahabatrb.myrbhome.my.id/\n\nTerima kasih.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        voucher_ready: { title: "VOUCHER SIAP DIGUNAKAN", broadcastSafe: false, body: "VOUCHER SIAP DIGUNAKAN\n\nSahabat RB,\n\nTerima kasih telah melakukan pembelian voucher WiFi RB Home Net.\n\nDETAIL VOUCHER\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nNomor WA : {nomor_wa}\nStatus : SIAP DIGUNAKAN\n━━━━━━━━━━━━━━━━\n\nMasukkan kode voucher pada halaman login WiFi. Selamat menikmati layanan RB Home Net.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        service_move: { title: "PERPINDAHAN LAYANAN", broadcastSafe: false, body: "PERPINDAHAN LAYANAN\n\nSahabat RB,\n\nPermintaan perpindahan alamat/lokasi layanan Anda telah kami terima.\n\nDETAIL PERPINDAHAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPaket Layanan : {paket}\nAlamat Tujuan : {alamat}\nStatus : DIPROSES\n━━━━━━━━━━━━━━━━\n\nTim kami akan melakukan koordinasi lebih lanjut. Terima kasih atas kesabarannya.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        promo_offer: { title: "INFORMASI PROMO RB HOME NET", broadcastSafe: true, body: "INFORMASI PROMO RB HOME NET\n\nSahabat RB,\n\nAda penawaran menarik dari RB Home Net untuk Anda.\n\nINFORMASI PROMO\n━━━━━━━━━━━━━━━━\nInformasi lengkap paket & harga:\nhttps://sahabatrb.myrbhome.my.id/\natau hubungi CS resmi RB Home Net.\n━━━━━━━━━━━━━━━━\n\nSyarat dan ketentuan berlaku. Terima kasih telah menjadi pelanggan RB Home Net.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        customer_survey: { title: "SURVEI KEPUASAN PELANGGAN", broadcastSafe: true, body: "SURVEI KEPUASAN PELANGGAN\n\nSahabat RB,\n\nPendapat Anda sangat berarti untuk peningkatan layanan kami. Cukup luangkan 10 detik: klik link di bawah, lalu pilih salah satu jawaban.\n\nISI SURVEI\n━━━━━━━━━━━━━━━━\nKlik link berikut untuk mengisi survei:\nhttps://sahabatrb.myrbhome.my.id/survei.html\n━━━━━━━━━━━━━━━━\n\nTerima kasih atas waktu dan penilaiannya.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
+        emergency_maintenance: { title: "PEMELIHARAAN DARURAT", broadcastSafe: true, body: "PEMELIHARAAN DARURAT\n\nSahabat RB,\n\nKami melakukan pemeliharaan darurat untuk menjaga kualitas jaringan.\n\nINFORMASI\n━━━━━━━━━━━━━━━━\nStatus : DALAM PENANGANAN\nWaktu : {tanggal} {jam}\nDampak : Layanan dapat terganggu sementara\n━━━━━━━━━━━━━━━━\n\nMohon maaf atas ketidaknyamanannya. Informasi pemulihan akan kami sampaikan setelah selesai.\n\nRB HOME NET\nInstant Everything Smarter, Live Better." },
     };
-
     const BROADCAST_TEMPLATE_KEYS = Object.keys(MESSAGE_TEMPLATES).filter(key => MESSAGE_TEMPLATES[key].broadcastSafe);
 
     function applyTemplate(key) {  
@@ -3350,25 +3485,24 @@ function startLiveAdminChatPolling(){
       
     // BALAS PELANGGAN (PORTAL + WHATSAPP ANTI DOUBLE-SEND DENGAN TRY/FINALLY)  
     const REPLY_TEMPLATES = {
-        received: "Halo Bpk/Ibu {nama}, laporan Anda sudah kami terima dan sudah masuk ke antrean penanganan RB HOME. Tim kami akan melakukan pengecekan dan penanganan sesegera mungkin. Mohon menunggu dan terima kasih atas pengertiannya.",
-        handling: "Halo Bpk/Ibu {nama}, laporan Anda saat ini sedang dalam proses penanganan oleh tim RB HOME. Kami mohon menunggu sementara proses pengecekan dilakukan. Terima kasih atas kesabarannya.",
-        technician: "Halo Bpk/Ibu {nama}, laporan Anda sudah diteruskan kepada tim teknisi untuk dilakukan pengecekan lebih lanjut. Apabila diperlukan, petugas kami akan menghubungi Anda melalui WhatsApp. Terima kasih.",
-        payment: "Halo Bpk/Ibu {nama}, terima kasih atas informasinya. Konfirmasi pembayaran Anda sudah kami terima dan akan kami lakukan pengecekan pada sistem. Kami akan memberikan informasi kembali setelah proses verifikasi selesai.",
-        package: "Halo Bpk/Ibu {nama}, permintaan perubahan paket Anda sudah kami terima dan sedang kami proses. Kami akan memberikan informasi kembali setelah mendapatkan konfirmasi dari bagian Billing RB HOME.",
-        done: "Halo Bpk/Ibu {nama}, laporan Anda sudah kami tindak lanjuti dan dinyatakan selesai. Silakan melakukan pengecekan kembali layanan internet Anda. Apabila masih mengalami kendala, silakan menghubungi kami kembali melalui Portal RB HOME.",
-        billing: "Halo Bpk/Ibu {nama}, kami menginformasikan bahwa tagihan layanan internet Anda sudah terbit. Mohon melakukan pembayaran sebelum jatuh tempo agar layanan tetap aktif. Jika pembayaran sudah dilakukan, silakan abaikan pesan ini atau kirimkan konfirmasi pembayaran kepada admin.",
-        payment_received: "Halo Bpk/Ibu {nama}, pembayaran Anda sudah kami terima dan sedang dalam proses verifikasi. Kami akan menginformasikan kembali setelah status pembayaran diperbarui pada sistem. Terima kasih.",
-        payment_paid: "Halo Bpk/Ibu {nama}, pembayaran tagihan internet Anda telah kami terima dan diverifikasi LUNAS. Terima kasih atas pembayaran dan kepercayaan Anda kepada RB HOME NET.",
-        overdue: "Halo Bpk/Ibu {nama}, berdasarkan data administrasi kami terdapat tagihan layanan internet yang belum tercatat sebagai pembayaran. Mohon segera melakukan pengecekan agar layanan tetap aktif. Jika sudah membayar, silakan kirimkan bukti pembayaran kepada admin.",
-        outage: "Halo Bpk/Ibu {nama}, mohon maaf atas gangguan koneksi yang sedang terjadi. Tim RB HOME NET sedang melakukan pengecekan dan penanganan. Kami akan memberikan informasi kembali setelah layanan berangsur normal.",
-        recovery: "Halo Bpk/Ibu {nama}, kami informasikan bahwa penanganan gangguan telah selesai dan layanan internet telah kembali normal. Silakan cek koneksi Anda. Jika masih bermasalah, hubungi kami kembali agar dapat kami tindak lanjuti.",
-        suspension: "Halo Bpk/Ibu {nama}, kami informasikan bahwa layanan internet Anda saat ini berstatus nonaktif sesuai data administrasi. Silakan hubungi admin RB HOME NET untuk pengecekan tagihan dan informasi aktivasi layanan.",
-        reactivation: "Halo Bpk/Ibu {nama}, layanan internet Anda telah kami aktifkan kembali. Silakan melakukan pengecekan koneksi. Jika masih mengalami kendala, silakan hubungi admin RB HOME NET.",
-        installation: "Halo Bpk/Ibu {nama}, kami informasikan bahwa proses pemasangan layanan RB HOME NET sedang dijadwalkan. Tim teknisi akan melakukan koordinasi mengenai waktu kunjungan dan kebutuhan pemasangan. Terima kasih.",
-        complaint: "Halo Bpk/Ibu {nama}, mohon maaf atas ketidaknyamanan yang terjadi. Keluhan Anda sudah kami catat dan akan kami tindak lanjuti melalui tim terkait. Kami akan memberikan informasi kembali setelah ada hasil pemeriksaan.",
-        thanks: "Halo Bpk/Ibu {nama}, terima kasih atas konfirmasi dan kerja samanya. Informasi Anda sudah kami terima dan akan kami tindak lanjuti sesuai kebutuhan."
+        received: "KONFIRMASI LAPORAN DITERIMA\n\nHalo Bapak/Ibu {nama},\n\nLaporan Anda sudah kami terima dan masuk antrean penanganan RB Home Net.\n\nDETAIL LAPORAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : DITERIMA\n━━━━━━━━━━━━━━━━\n\nTim kami akan melakukan pengecekan dan penanganan sesegera mungkin. Mohon menunggu dan terima kasih atas pengertiannya.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        handling: "LAPORAN DALAM PENANGANAN\n\nHalo Bapak/Ibu {nama},\n\nLaporan Anda saat ini sedang dalam proses penanganan oleh tim RB Home Net.\n\nDETAIL LAPORAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : DALAM PENANGANAN\n━━━━━━━━━━━━━━━━\n\nKami mohon menunggu sementara proses pengecekan dilakukan. Terima kasih atas kesabarannya.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        technician: "LAPORAN DITERUSKAN KE TEKNISI\n\nHalo Bapak/Ibu {nama},\n\nLaporan Anda sudah diteruskan kepada tim teknisi untuk pengecekan lebih lanjut.\n\nDETAIL LAPORAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : DITERUSKAN KE TEKNISI\n━━━━━━━━━━━━━━━━\n\nApabila diperlukan, petugas kami akan menghubungi Anda melalui WhatsApp. Terima kasih.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        payment: "KONFIRMASI PEMBAYARAN DITERIMA\n\nHalo Bapak/Ibu {nama},\n\nTerima kasih atas informasinya. Konfirmasi pembayaran Anda sudah kami terima dan akan dilakukan pengecekan pada sistem.\n\nDETAIL KONFIRMASI\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : MENUNGGU VERIFIKASI\n━━━━━━━━━━━━━━━━\n\nKami akan memberikan informasi kembali setelah proses verifikasi selesai.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        package: "PERMINTAAN PERUBAHAN PAKET\n\nHalo Bapak/Ibu {nama},\n\nPermintaan perubahan paket Anda sudah kami terima dan sedang kami proses.\n\nDETAIL PERMINTAAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPaket Saat Ini : {paket}\nStatus : DIPROSES\n━━━━━━━━━━━━━━━━\n\nKami akan memberikan informasi kembali setelah mendapatkan konfirmasi dari bagian Billing RB Home Net.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        done: "LAPORAN SELESAI\n\nHalo Bapak/Ibu {nama},\n\nLaporan Anda sudah kami tindak lanjuti dan dinyatakan selesai.\n\nDETAIL LAPORAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : SELESAI\n━━━━━━━━━━━━━━━━\n\nSilakan lakukan pengecekan kembali layanan internet Anda. Apabila masih mengalami kendala, silakan hubungi kami kembali melalui Portal RB Home.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        billing: "PEMBERITAHUAN TAGIHAN INTERNET\n\nHalo Bapak/Ibu {nama},\n\nKami informasikan bahwa tagihan layanan internet Anda sudah terbit.\n\nDETAIL TAGIHAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPeriode : {periode}\nJatuh Tempo : {jatuh_tempo}\nSisa Tagihan : {sisa_tagihan}\n━━━━━━━━━━━━━━━━\n\nMohon melakukan pembayaran sebelum jatuh tempo agar layanan tetap aktif. Jika pembayaran sudah dilakukan, silakan abaikan pesan ini atau kirimkan konfirmasi kepada admin.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        payment_received: "PEMBAYARAN DIVERIFIKASI\n\nHalo Bapak/Ibu {nama},\n\nPembayaran Anda sudah kami terima dan sedang dalam proses verifikasi.\n\nSTATUS PEMBAYARAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : VERIFIKASI\n━━━━━━━━━━━━━━━━\n\nKami akan menginformasikan kembali setelah status pembayaran diperbarui pada sistem.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        payment_paid: "PEMBAYARAN LUNAS\n\nHalo Bapak/Ibu {nama},\n\nPembayaran tagihan internet Anda telah kami terima dan diverifikasi LUNAS.\n\nSTATUS PEMBAYARAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : LUNAS\n━━━━━━━━━━━━━━━━\n\nTerima kasih atas pembayaran dan kepercayaan Anda kepada RB Home Net.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        overdue: "TAGIHAN BELUM DIBAYAR\n\nHalo Bapak/Ibu {nama},\n\nBerdasarkan data administrasi kami terdapat tagihan layanan internet yang belum tercatat sebagai pembayaran.\n\nDETAIL TAGIHAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nPeriode : {periode}\nJatuh Tempo : {jatuh_tempo}\nSisa Tagihan : {sisa_tagihan}\n━━━━━━━━━━━━━━━━\n\nMohon segera melakukan pengecekan agar layanan tetap aktif. Jika sudah membayar, silakan kirimkan bukti pembayaran kepada admin.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        outage: "INFORMASI GANGGUAN KONEKSI\n\nHalo Bapak/Ibu {nama},\n\nMohon maaf atas gangguan koneksi yang sedang terjadi.\n\nINFORMASI GANGGUAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : PENANGANAN\n━━━━━━━━━━━━━━━━\n\nTim RB Home Net sedang melakukan pengecekan dan penanganan. Kami akan memberikan informasi kembali setelah layanan berangsur normal.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        recovery: "LAYANAN KEMBALI NORMAL\n\nHalo Bapak/Ibu {nama},\n\nKami informasikan bahwa penanganan gangguan telah selesai dan layanan internet telah kembali normal.\n\nSTATUS LAYANAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : PULIH\n━━━━━━━━━━━━━━━━\n\nSilakan cek koneksi Anda. Jika masih bermasalah, hubungi kami kembali agar dapat kami tindak lanjuti.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        suspension: "STATUS LAYANAN NONAKTIF\n\nHalo Bapak/Ibu {nama},\n\nKami informasikan bahwa layanan internet Anda saat ini berstatus NONAKTIF sesuai data administrasi.\n\nSTATUS LAYANAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : ISOLIR / NONAKTIF\n━━━━━━━━━━━━━━━━\n\nSilakan hubungi admin RB Home Net untuk pengecekan tagihan dan informasi aktivasi layanan.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        reactivation: "LAYANAN AKTIF KEMBALI\n\nHalo Bapak/Ibu {nama},\n\nLayanan internet Anda telah kami aktifkan kembali.\n\nSTATUS LAYANAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : AKTIF KEMBALI\n━━━━━━━━━━━━━━━━\n\nSilakan melakukan pengecekan koneksi. Jika masih mengalami kendala, silakan hubungi admin RB Home Net.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        installation: "JADWAL PEMASANGAN\n\nHalo Bapak/Ibu {nama},\n\nProses pemasangan layanan RB Home Net sedang dijadwalkan.\n\nDETAIL PEMASANGAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nAlamat : {alamat}\nStatus : PENJADWALAN\n━━━━━━━━━━━━━━━━\n\nTim teknisi akan melakukan koordinasi mengenai waktu kunjungan dan kebutuhan pemasangan. Terima kasih.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        complaint: "KELUHAN DITERIMA\n\nHalo Bapak/Ibu {nama},\n\nMohon maaf atas ketidaknyamanan yang terjadi.\n\nDETAIL KELUHAN\n━━━━━━━━━━━━━━━━\nNama Pelanggan : {nama}\nID Pelanggan : {id_pelanggan}\nStatus : DITINDAK LANJUTI\n━━━━━━━━━━━━━━━━\n\nKeluhan Anda sudah kami catat dan akan kami tindak lanjuti melalui tim terkait. Kami akan memberikan informasi kembali setelah ada hasil pemeriksaan.\n\nRB HOME NET\nInstant Everything Smarter, Live Better.",
+        thanks: "UCAPAN TERIMA KASIH\n\nHalo Bapak/Ibu {nama},\n\nTerima kasih atas konfirmasi dan kerja samanya.\n\nInformasi Anda sudah kami terima dan akan kami tindak lanjuti sesuai kebutuhan.\n\nSalam,\nRB HOME NET\nInstant Everything Smarter, Live Better."
     };
-
     let currentReplyTarget = null;  
       
     function openReplyModal(notifId) {  
@@ -3518,7 +3652,7 @@ function startLiveAdminChatPolling(){
                         message: 'Nomor telepon WhatsApp pelanggan tidak valid atau kosong.'  
                     };  
                 } else {  
-                    const waText = `*RB HOME NET — Balasan Layanan*\n\nHalo ${meta.name !== '-' ? meta.name : 'Pelanggan'},\n${formatMessageForWhatsApp(body)}`;  
+                    const waText = `*RB HOME NET — Balasan Layanan*\n\nHalo ${meta.name !== '-' ? meta.name : 'Pelanggan'},\n${formatMessageForWhatsApp(resolveTemplatePlaceholders(body, custId))}`;  
                     waResult = await sendWhatsAppMessage(normalizedPhone, waText, {  
                         customerId: custId,  
                         replyToId: original.id  
@@ -4033,7 +4167,7 @@ function startLiveAdminChatPolling(){
                                 const cust = customersWithValidPhone[i];  
                                 btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Mengirim WA (${i + 1}/${validCount})...`;  
                   
-                                const personalizedText = rawBody.replace(/{nama}/g, cust.name).replace(/{id_pelanggan}/g, cust.id);  
+                                const personalizedText = resolveTemplatePlaceholders(rawBody, cust);  
                                 const waText = `*RB HOME NET — Pengumuman*\n\n*${heading}*\n\nHalo ${cust.name},\n${formatMessageForWhatsApp(personalizedText)}`;  
                   
                                 const res = await sendWhatsAppMessage(cust.phone, waText, { customerId: cust.id });  
@@ -4145,7 +4279,7 @@ function startLiveAdminChatPolling(){
                                 const cust = customersWithValidPhone[i];  
                                 btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Mengirim WA (${i + 1}/${validCount})...`;  
                   
-                                const personalizedText = rawBody.replace(/{nama}/g, cust.name).replace(/{id_pelanggan}/g, cust.id);  
+                                const personalizedText = resolveTemplatePlaceholders(rawBody, cust);  
                                 const waText = `*RB HOME NET — Pengumuman Paket*\n\n*${heading}*\n\nHalo ${cust.name},\n${formatMessageForWhatsApp(personalizedText)}`;  
                   
                                 const res = await sendWhatsAppMessage(cust.phone, waText, { customerId: cust.id });  
@@ -4191,7 +4325,7 @@ function startLiveAdminChatPolling(){
                     const cname = chk.getAttribute('data-name') || cid;  
                     const cphone = chk.getAttribute('data-phone') || '';  
                     const normPhone = normalizePhoneNumber(cphone);  
-                    let personalizedBody = rawBody.replace(/{nama}/g, cname).replace(/{id_pelanggan}/g, cid);  
+                    let personalizedBody = resolveTemplatePlaceholders(rawBody, cid);  
                     let formattedMsg = heading ? `<b>${heading}:</b> ${personalizedBody}` : personalizedBody;  
           
                     const personalNotif = {  
@@ -4266,7 +4400,7 @@ function startLiveAdminChatPolling(){
                             }  
                             waReport.valid++;  
               
-                            const personalizedText = rawBody.replace(/{nama}/g, cname).replace(/{id_pelanggan}/g, cid);  
+                            const personalizedText = resolveTemplatePlaceholders(rawBody, cid);  
                             const waText = `*RB HOME NET — Pemberitahuan*\n\n*${heading}*\n\nHalo ${cname},\n${formatMessageForWhatsApp(personalizedText)}`;  
               
                             const res = await sendWhatsAppMessage(cphone, waText, { customerId: cid });  
@@ -4407,6 +4541,52 @@ function startLiveAdminChatPolling(){
         }  
     }  
       
+    // SURVEI KEPUASAN (menu permanen; halaman survei menyusul)
+    // Halaman survei pelanggan disimpan di sini supaya tidak tercecer.
+    const SURVEY_PAGE_B64 = 'PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImlkIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9InV0Zi04IiAvPgo8bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFsLXNjYWxlPTEiIC8+Cjx0aXRsZT5TdXJ2ZWkgS2VwdWFzYW4gUkIgSG9tZSBOZXQ8L3RpdGxlPgo8c3R5bGU+CiAgKiB7IGJveC1zaXppbmc6IGJvcmRlci1ib3g7IH0KICBib2R5IHsKICAgIG1hcmdpbjogMDsKICAgIG1pbi1oZWlnaHQ6IDEwMHZoOwogICAgZm9udC1mYW1pbHk6IHN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgIlNlZ29lIFVJIiwgQXJpYWwsIHNhbnMtc2VyaWY7CiAgICBiYWNrZ3JvdW5kOiBsaW5lYXItZ3JhZGllbnQoMTYwZGVnLCAjZWVmNWZmIDAlLCAjZmZmZmZmIDU1JSwgI2ZmZjZlZSAxMDAlKTsKICAgIGNvbG9yOiAjMTIyMzNkOwogICAgZGlzcGxheTogZmxleDsKICAgIGp1c3RpZnktY29udGVudDogY2VudGVyOwogICAgcGFkZGluZzogMThweDsKICB9CiAgLndyYXAgeyB3aWR0aDogMTAwJTsgbWF4LXdpZHRoOiA1MjBweDsgfQogIC5icmFuZCB7IGRpc3BsYXk6IGZsZXg7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGdhcDogMTJweDsgbWFyZ2luOiA4cHggMCAxOHB4OyB9CiAgLmJyYW5kIGltZyB7IHdpZHRoOiA1NnB4OyBoZWlnaHQ6IDU2cHg7IGJvcmRlci1yYWRpdXM6IDE0cHg7IGJhY2tncm91bmQ6ICNmZmY7IHBhZGRpbmc6IDRweDsgYm94LXNoYWRvdzogMCA2cHggMTZweCByZ2JhKDE1LCAyMywgNDIsIC4xMik7IH0KICAuYnJhbmQgYiB7IGZvbnQtc2l6ZTogMjBweDsgbGluZS1oZWlnaHQ6IDEuMTU7IGRpc3BsYXk6IGJsb2NrOyB9CiAgLmJyYW5kIHNwYW4geyBmb250LXNpemU6IDEycHg7IGNvbG9yOiAjNjQ3NDhiOyBmb250LXdlaWdodDogNzAwOyBsZXR0ZXItc3BhY2luZzogLjVweDsgfQogIC5jYXJkIHsgYmFja2dyb3VuZDogI2ZmZjsgYm9yZGVyOiAxcHggc29saWQgI2RiZTZmMzsgYm9yZGVyLXJhZGl1czogMjJweDsgcGFkZGluZzogMjJweDsgYm94LXNoYWRvdzogMCAxMHB4IDMwcHggcmdiYSgxNSwgMjMsIDQyLCAuMDgpOyB9CiAgaDEgeyBmb250LXNpemU6IDIycHg7IG1hcmdpbjogMCAwIDZweDsgbGluZS1oZWlnaHQ6IDEuMjU7IH0KICAuc3ViIHsgZm9udC1zaXplOiAxNXB4OyBjb2xvcjogIzQ3NTU2OTsgbWFyZ2luOiAwIDAgMjBweDsgbGluZS1oZWlnaHQ6IDEuNTsgfQogIC5xdWVzdGlvbiB7IGZvbnQtc2l6ZTogMTdweDsgZm9udC13ZWlnaHQ6IDgwMDsgbWFyZ2luLWJvdHRvbTogMTJweDsgfQogIC5vcHRpb25zIHsgZGlzcGxheTogZ3JpZDsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiAxZnIgMWZyOyBnYXA6IDEwcHg7IG1hcmdpbi1ib3R0b206IDIycHg7IH0KICAub3B0IHsKICAgIGJvcmRlcjogMnB4IHNvbGlkICNkYmU2ZjM7CiAgICBiYWNrZ3JvdW5kOiAjZjhmYmZmOwogICAgYm9yZGVyLXJhZGl1czogMTZweDsKICAgIHBhZGRpbmc6IDE2cHggMTBweDsKICAgIGZvbnQtc2l6ZTogMTVweDsKICAgIGZvbnQtd2VpZ2h0OiA4MDA7CiAgICBjdXJzb3I6IHBvaW50ZXI7CiAgICB0ZXh0LWFsaWduOiBjZW50ZXI7CiAgICBsaW5lLWhlaWdodDogMS4zNTsKICAgIG1pbi1oZWlnaHQ6IDk2cHg7CiAgICBkaXNwbGF5OiBmbGV4OwogICAgZmxleC1kaXJlY3Rpb246IGNvbHVtbjsKICAgIGp1c3RpZnktY29udGVudDogY2VudGVyOwogICAgZ2FwOiA2cHg7CiAgICB0cmFuc2l0aW9uOiBhbGwgLjE1cyBlYXNlOwogICAgZm9udC1mYW1pbHk6IGluaGVyaXQ7CiAgICBjb2xvcjogaW5oZXJpdDsKICB9CiAgLm9wdCAuZW1vamkgeyBmb250LXNpemU6IDMwcHg7IH0KICAub3B0LnNlbGVjdGVkIHsgYm9yZGVyLWNvbG9yOiAjMTI2MWZmOyBiYWNrZ3JvdW5kOiAjZWFmMWZmOyBib3gtc2hhZG93OiAwIDAgMCAzcHggcmdiYSgxOCwgOTcsIDI1NSwgLjE1KTsgfQogIGxhYmVsLmZpZWxkIHsgZGlzcGxheTogYmxvY2s7IGZvbnQtc2l6ZTogMTRweDsgZm9udC13ZWlnaHQ6IDgwMDsgbWFyZ2luOiAwIDAgNnB4OyB9CiAgbGFiZWwuZmllbGQgc21hbGwgeyBmb250LXdlaWdodDogNjAwOyBjb2xvcjogIzY0NzQ4YjsgfQogIHRleHRhcmVhLCBpbnB1dFt0eXBlPSJ0ZWwiXSB7CiAgICB3aWR0aDogMTAwJTsKICAgIGJvcmRlcjogMnB4IHNvbGlkICNkYmU2ZjM7CiAgICBib3JkZXItcmFkaXVzOiAxNHB4OwogICAgcGFkZGluZzogMTNweDsKICAgIGZvbnQtc2l6ZTogMTZweDsKICAgIGZvbnQtZmFtaWx5OiBpbmhlcml0OwogICAgYmFja2dyb3VuZDogI2Y4ZmJmZjsKICAgIGNvbG9yOiBpbmhlcml0OwogICAgb3V0bGluZTogbm9uZTsKICAgIG1hcmdpbi1ib3R0b206IDE2cHg7CiAgfQogIHRleHRhcmVhIHsgbWluLWhlaWdodDogODRweDsgcmVzaXplOiB2ZXJ0aWNhbDsgfQogIHRleHRhcmVhOmZvY3VzLCBpbnB1dFt0eXBlPSJ0ZWwiXTpmb2N1cyB7IGJvcmRlci1jb2xvcjogIzEyNjFmZjsgfQogIC5zZW5kIHsKICAgIHdpZHRoOiAxMDAlOwogICAgYm9yZGVyOiAwOwogICAgYm9yZGVyLXJhZGl1czogMTZweDsKICAgIHBhZGRpbmc6IDE4cHg7CiAgICBmb250LXNpemU6IDE4cHg7CiAgICBmb250LXdlaWdodDogOTAwOwogICAgY29sb3I6ICNmZmY7CiAgICBiYWNrZ3JvdW5kOiBsaW5lYXItZ3JhZGllbnQoMTM1ZGVnLCAjMTI2MWZmLCAjMGQ0ZWQ4KTsKICAgIGN1cnNvcjogcG9pbnRlcjsKICAgIGZvbnQtZmFtaWx5OiBpbmhlcml0OwogICAgYm94LXNoYWRvdzogMCA4cHggMjJweCByZ2JhKDE4LCA5NywgMjU1LCAuMyk7CiAgfQogIC5zZW5kOmRpc2FibGVkIHsgb3BhY2l0eTogLjY7IGN1cnNvcjogd2FpdDsgfQogIC5ub3RlIHsgZm9udC1zaXplOiAxMnB4OyBjb2xvcjogIzY0NzQ4YjsgdGV4dC1hbGlnbjogY2VudGVyOyBtYXJnaW4tdG9wOiAxMnB4OyBsaW5lLWhlaWdodDogMS41OyB9CiAgLnRoYW5rcyB7IGRpc3BsYXk6IG5vbmU7IHRleHQtYWxpZ246IGNlbnRlcjsgcGFkZGluZzogMjZweCA2cHg7IH0KICAudGhhbmtzIC5vayB7IHdpZHRoOiA5MHB4OyBoZWlnaHQ6IDkwcHg7IG1hcmdpbjogMCBhdXRvIDE2cHg7IGJvcmRlci1yYWRpdXM6IDUwJTsgYmFja2dyb3VuZDogIzE2YTM0YTsgY29sb3I6ICNmZmY7IGZvbnQtc2l6ZTogNDhweDsgbGluZS1oZWlnaHQ6IDkwcHg7IH0KICAudGhhbmtzIGgyIHsgbWFyZ2luOiAwIDAgOHB4OyBmb250LXNpemU6IDI0cHg7IH0KICAudGhhbmtzIHAgeyBtYXJnaW46IDA7IGZvbnQtc2l6ZTogMTZweDsgY29sb3I6ICM0NzU1Njk7IGxpbmUtaGVpZ2h0OiAxLjU7IH0KICAuZXJyIHsgZGlzcGxheTogbm9uZTsgbWFyZ2luLXRvcDogMTJweDsgcGFkZGluZzogMTJweDsgYm9yZGVyLXJhZGl1czogMTJweDsgYmFja2dyb3VuZDogI2ZlZjJmMjsgYm9yZGVyOiAxcHggc29saWQgI2ZlY2FjYTsgY29sb3I6ICNiOTFjMWM7IGZvbnQtc2l6ZTogMTRweDsgZm9udC13ZWlnaHQ6IDcwMDsgdGV4dC1hbGlnbjogY2VudGVyOyB9Cjwvc3R5bGU+CjwvaGVhZD4KPGJvZHk+CjxkaXYgY2xhc3M9IndyYXAiPgogIDxkaXYgY2xhc3M9ImJyYW5kIj4KICAgIDxpbWcgc3JjPSJodHRwczovL2ZpbGVzLmNhdGJveC5tb2UvaGtzODYxLnBuZyIgYWx0PSJSQiBIb21lIiBvbmVycm9yPSJ0aGlzLnN0eWxlLmRpc3BsYXk9J25vbmUnIiAvPgogICAgPGRpdj48Yj5SQiBIT01FIE5FVDwvYj48c3Bhbj5TVVJWRUkgS0VQVUFTQU4gUEVMQU5HR0FOPC9zcGFuPjwvZGl2PgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJjYXJkIiBpZD0ic3VydmV5Q2FyZCI+CiAgICA8aDE+SGFsbywgU2FoYWJhdCBSQiDwn5GLPC9oMT4KICAgIDxwIGNsYXNzPSJzdWIiPkJhbnR1IGthbWkgMTAgZGV0aWsgc2FqYTogcGlsaWggc2F0dSBqYXdhYmFuIGRpIGJhd2FoLiBUaWRhayBwZXJsdSBkYWZ0YXIgYXRhdSBpc2kgeWFuZyBydW1pdC48L3A+CgogICAgPGRpdiBjbGFzcz0icXVlc3Rpb24iPkJhZ2FpbWFuYSBsYXlhbmFuIGludGVybmV0IFJCIEhvbWUgTmV0PzwvZGl2PgogICAgPGRpdiBjbGFzcz0ib3B0aW9ucyIgaWQ9Im9wdGlvbnMiPgogICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3M9Im9wdCIgZGF0YS1zY29yZT0iNSIgZGF0YS1sYWJlbD0iU2FuZ2F0IFB1YXMiPjxzcGFuIGNsYXNzPSJlbW9qaSI+8J+YhDwvc3Bhbj5TYW5nYXQgUHVhczwvYnV0dG9uPgogICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3M9Im9wdCIgZGF0YS1zY29yZT0iNCIgZGF0YS1sYWJlbD0iUHVhcyI+PHNwYW4gY2xhc3M9ImVtb2ppIj7wn5mCPC9zcGFuPlB1YXM8L2J1dHRvbj4KICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzPSJvcHQiIGRhdGEtc2NvcmU9IjMiIGRhdGEtbGFiZWw9IkJpYXNhIFNhamEiPjxzcGFuIGNsYXNzPSJlbW9qaSI+8J+YkDwvc3Bhbj5CaWFzYSBTYWphPC9idXR0b24+CiAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzcz0ib3B0IiBkYXRhLXNjb3JlPSIyIiBkYXRhLWxhYmVsPSJLdXJhbmcgUHVhcyI+PHNwYW4gY2xhc3M9ImVtb2ppIj7wn5mBPC9zcGFuPkt1cmFuZyBQdWFzPC9idXR0b24+CiAgICA8L2Rpdj4KCiAgICA8bGFiZWwgY2xhc3M9ImZpZWxkIiBmb3I9ImNvbW1lbnQiPkFkYSBtYXN1a2FuPyA8c21hbGw+KGJvbGVoIGRpa29zb25na2FuKTwvc21hbGw+PC9sYWJlbD4KICAgIDx0ZXh0YXJlYSBpZD0iY29tbWVudCIgbWF4bGVuZ3RoPSI1MDAiIHBsYWNlaG9sZGVyPSJDb250b2g6IGludGVybmV0IGNlcGF0LCBhdGF1IGFkYSB5YW5nIG1hdSBkaXBlcmJhaWtpLi4uIj48L3RleHRhcmVhPgoKICAgIDxsYWJlbCBjbGFzcz0iZmllbGQiIGZvcj0icGhvbmUiPk5vbW9yIFdoYXRzQXBwIDxzbWFsbD4oYm9sZWggZGlrb3NvbmdrYW4pPC9zbWFsbD48L2xhYmVsPgogICAgPGlucHV0IGlkPSJwaG9uZSIgdHlwZT0idGVsIiBpbnB1dG1vZGU9Im51bWVyaWMiIG1heGxlbmd0aD0iMjAiIHBsYWNlaG9sZGVyPSJDb250b2g6IDA4MTJ4eHh4eHh4eCIgLz4KCiAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3M9InNlbmQiIGlkPSJzZW5kQnRuIiBvbmNsaWNrPSJzdWJtaXRTdXJ2ZXkoKSI+S0lSSU0gU1VSVkVJPC9idXR0b24+CiAgICA8ZGl2IGNsYXNzPSJlcnIiIGlkPSJlcnJCb3giPjwvZGl2PgogICAgPHAgY2xhc3M9Im5vdGUiPkphd2FiYW4gQW5kYSBtZW1iYW50dSBrYW1pIG1lbXBlcmJhaWtpIGxheWFuYW4uIFRlcmltYSBrYXNpaCDwn5mPPC9wPgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJjYXJkIHRoYW5rcyIgaWQ9InRoYW5rc0NhcmQiPgogICAgPGRpdiBjbGFzcz0ib2siPuKckzwvZGl2PgogICAgPGgyPlRlcmltYSBrYXNpaCE8L2gyPgogICAgPHA+U3VydmVpIEFuZGEgc3VkYWgga2FtaSB0ZXJpbWEuPGJyIC8+TWFzdWthbiBBbmRhIHNhbmdhdCBiZXJhcnRpIHVudHVrIFJCIEhvbWUgTmV0LjwvcD4KICA8L2Rpdj4KPC9kaXY+Cgo8c2NyaXB0Pgp2YXIgQ0xPVURfVVJMID0gJ2h0dHBzOi8vc2NyaXB0Lmdvb2dsZS5jb20vbWFjcm9zL3MvQUtmeWNid2dreDB2bW1hLUpxZXduMWxSNFByTTlqcm5XQ2VOTlZ4amJPTkJFYzhTZWhhTTR3SXRtNkplaDM4N2RoRkhFanNEOHcvZXhlYyc7CnZhciBzZWxlY3RlZFNjb3JlID0gMDsKdmFyIHNlbGVjdGVkTGFiZWwgPSAnJzsKCmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdvcHRpb25zJykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCBmdW5jdGlvbiAoZSkgewogIHZhciBidG4gPSBlLnRhcmdldC5jbG9zZXN0KCcub3B0Jyk7CiAgaWYgKCFidG4pIHJldHVybjsKICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCcub3B0JykuZm9yRWFjaChmdW5jdGlvbiAobykgeyBvLmNsYXNzTGlzdC5yZW1vdmUoJ3NlbGVjdGVkJyk7IH0pOwogIGJ0bi5jbGFzc0xpc3QuYWRkKCdzZWxlY3RlZCcpOwogIHNlbGVjdGVkU2NvcmUgPSBOdW1iZXIoYnRuLmdldEF0dHJpYnV0ZSgnZGF0YS1zY29yZScpKSB8fCAwOwogIHNlbGVjdGVkTGFiZWwgPSBidG4uZ2V0QXR0cmlidXRlKCdkYXRhLWxhYmVsJykgfHwgJyc7Cn0pOwoKZnVuY3Rpb24gc2hvd0Vycm9yKG1zZykgewogIHZhciBib3ggPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZXJyQm94Jyk7CiAgYm94LnRleHRDb250ZW50ID0gbXNnOwogIGJveC5zdHlsZS5kaXNwbGF5ID0gJ2Jsb2NrJzsKfQoKZnVuY3Rpb24gbm9ybWFsaXplUGhvbmUodikgewogIHZhciBkID0gU3RyaW5nKHYgfHwgJycpLnJlcGxhY2UoL1xEL2csICcnKTsKICBpZiAoZC5pbmRleE9mKCc2MjAnKSA9PT0gMCkgZCA9ICc2MicgKyBkLnNsaWNlKDMpOwogIGlmIChkLmNoYXJBdCgwKSA9PT0gJzAnKSBkID0gJzYyJyArIGQuc2xpY2UoMSk7CiAgaWYgKGQuY2hhckF0KDApID09PSAnOCcpIGQgPSAnNjInICsgZDsKICByZXR1cm4gZDsKfQoKYXN5bmMgZnVuY3Rpb24gc3VibWl0U3VydmV5KCkgewogIHZhciBidG4gPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2VuZEJ0bicpOwogIGlmICghc2VsZWN0ZWRTY29yZSkgeyBzaG93RXJyb3IoJ1NpbGFrYW4gcGlsaWggc2FsYWggc2F0dSBqYXdhYmFuIGRpIGF0YXMgZHVsdSB5YS4nKTsgcmV0dXJuOyB9CiAgYnRuLmRpc2FibGVkID0gdHJ1ZTsKICBidG4udGV4dENvbnRlbnQgPSAnTUVOR0lSSU0uLi4nOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdlcnJCb3gnKS5zdHlsZS5kaXNwbGF5ID0gJ25vbmUnOwoKICB2YXIgY29tbWVudCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjb21tZW50JykudmFsdWUudHJpbSgpLnNsaWNlKDAsIDUwMCk7CiAgdmFyIHBob25lID0gbm9ybWFsaXplUGhvbmUoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Bob25lJykudmFsdWUpOwogIHZhciBub3cgPSBEYXRlLm5vdygpOwoKICB0cnkgewogICAgdmFyIHJlcyA9IGF3YWl0IGZldGNoKENMT1VEX1VSTCArICc/dD0nICsgbm93LCB7IG1ldGhvZDogJ0dFVCcsIGNhY2hlOiAnbm8tc3RvcmUnIH0pOwogICAgaWYgKCFyZXMub2spIHRocm93IG5ldyBFcnJvcignSFRUUCAnICsgcmVzLnN0YXR1cyk7CiAgICB2YXIgZGIgPSBhd2FpdCByZXMuanNvbigpOwogICAgaWYgKCFkYiB8fCB0eXBlb2YgZGIgIT09ICdvYmplY3QnIHx8ICFBcnJheS5pc0FycmF5KGRiLmN1c3RvbWVycykpIHRocm93IG5ldyBFcnJvcignZm9ybWF0Jyk7CgogICAgaWYgKCFBcnJheS5pc0FycmF5KGRiLm5vdGlmaWNhdGlvbnMpKSBkYi5ub3RpZmljYXRpb25zID0gW107CiAgICBkYi5ub3RpZmljYXRpb25zLnVuc2hpZnQoewogICAgICBpZDogJ1NVUlZFSS0nICsgbm93ICsgJy0nICsgTWF0aC5yYW5kb20oKS50b1N0cmluZygzNikuc2xpY2UoMiwgOCksCiAgICAgIHRpbWU6IG5ldyBEYXRlKG5vdykudG9Mb2NhbGVTdHJpbmcoJ2lkLUlEJyksCiAgICAgIHRpdGxlOiAnU3VydmVpIEtlcHVhc2FuIFBlbGFuZ2dhbicsCiAgICAgIG1zZzogJ1tTVVJWRUkgUEVMQU5HR0FOXSBSYXRpbmc6ICcgKyBzZWxlY3RlZExhYmVsICsgJyAoJyArIHNlbGVjdGVkU2NvcmUgKyAnLzUpPGJyPldBOiAnICsgKHBob25lIHx8ICctJykgKyAnPGJyPk1hc3VrYW46ICcgKyAoY29tbWVudCA/IGNvbW1lbnQucmVwbGFjZSgvWzw+Jl0vZywgZnVuY3Rpb24gKGNoKSB7IHJldHVybiB7ICc8JzogJyZsdDsnLCAnPic6ICcmZ3Q7JywgJyYnOiAnJmFtcDsnIH1bY2hdOyB9KSA6ICctJyksCiAgICAgIHJlYWQ6IGZhbHNlLAogICAgICBzb3VyY2U6ICdGT1JNX1BFTEFOR0dBTicsCiAgICAgIGNhdGVnb3J5OiAnU3VydmVpJywKICAgICAgbWVzc2FnZVR5cGU6ICdjdXN0b21lcl9zdXJ2ZXknLAogICAgICBwcmlvcml0eTogJ25vcm1hbCcsCiAgICAgIHBob25lOiBwaG9uZSB8fCAnJywKICAgICAgY3VzdG9tZXJOYW1lOiAnU3VydmVpIFBlbGFuZ2dhbicsCiAgICAgIHN1cnZleVNjb3JlOiBzZWxlY3RlZFNjb3JlLAogICAgICBzdXJ2ZXlDb21tZW50OiBjb21tZW50LAogICAgICBjcmVhdGVkQXQ6IG5vdywKICAgICAgdXBkYXRlZEF0OiBub3cKICAgIH0pOwogICAgZGIudXBkYXRlZEF0ID0gbm93OwoKICAgIGF3YWl0IGZldGNoKENMT1VEX1VSTCwgewogICAgICBtZXRob2Q6ICdQT1NUJywKICAgICAgbW9kZTogJ25vLWNvcnMnLAogICAgICBjYWNoZTogJ25vLXN0b3JlJywKICAgICAgaGVhZGVyczogeyAnQ29udGVudC1UeXBlJzogJ3RleHQvcGxhaW47Y2hhcnNldD11dGYtOCcgfSwKICAgICAgYm9keTogSlNPTi5zdHJpbmdpZnkoZGIpCiAgICB9KTsKCiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc3VydmV5Q2FyZCcpLnN0eWxlLmRpc3BsYXkgPSAnbm9uZSc7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndGhhbmtzQ2FyZCcpLnN0eWxlLmRpc3BsYXkgPSAnYmxvY2snOwogICAgd2luZG93LnNjcm9sbFRvKDAsIDApOwogIH0gY2F0Y2ggKGVycikgewogICAgc2hvd0Vycm9yKCdNYWFmLCBzdXJ2ZWkgYmVsdW0gdGVya2lyaW0uIFBlcmlrc2EgaW50ZXJuZXQgbGFsdSBjb2JhIGxhZ2kgeWEuJyk7CiAgICBidG4uZGlzYWJsZWQgPSBmYWxzZTsKICAgIGJ0bi50ZXh0Q29udGVudCA9ICdLSVJJTSBTVVJWRUknOwogIH0KfQo8L3NjcmlwdD4KPC9ib2R5Pgo8L2h0bWw+Cg==';
+    function downloadSurveyPage() {
+        try {
+            const bin = atob(SURVEY_PAGE_B64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const blob = new Blob([bytes], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'survei.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+            showToast('Halaman survei diunduh (survei.html).');
+        } catch (e) {
+            console.error('Gagal mengunduh halaman survei:', e);
+            showToast('Gagal mengunduh halaman survei.');
+        }
+    }
+    function openSurveyCenter() {
+        if (!activeDatabase) return showToast('Database Cloud belum siap.');
+        const box = document.getElementById('surveyStats');
+        if (box) {
+            const notifs = (activeDatabase.notifications || []).filter(n => /surve/i.test(String(n.category || '') + ' ' + String(n.title || '') + ' ' + String(n.msg || '')));
+            const customers = (activeDatabase.customers || []).filter(c => !c.pendingApproval).length;
+            box.innerHTML = `
+                <div class="profile-item"><div class="label">Pelanggan</div><div class="val">${customers}</div></div>
+                <div class="profile-item"><div class="label">Pesan Survei</div><div class="val">${notifs.length}</div></div>
+                <div class="profile-item"><div class="label">Channel</div><div class="val">Portal + WA</div></div>`;
+        }
+        document.getElementById('modalSurvey').style.display = 'flex';
+    }
+    function closeSurveyCenter() {
+        document.getElementById('modalSurvey').style.display = 'none';
+    }
+    function startSurveyCompose() {
+        closeSurveyCenter();
+        openCreateModal();
+        const typeEl = document.getElementById('msgType');
+        if (typeEl) { typeEl.value = 'broadcast'; toggleTargetFields(); }
+        applyTemplate('customer_survey');
+    }
+
     // RUNNING TEXT CONTROLS  
     function openMarqueeModal() {  
         if (!activeDatabase || !activeDatabase.settings) return;  
@@ -4644,14 +4824,7 @@ function startLiveAdminChatPolling(){
 
     function resolveWhatsAppManualTemplate(text) {
         const meta = getWhatsAppManualCustomerMeta();
-        const now = new Date();
-        const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-        const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-        return String(text || '')
-            .replace(/\{nama\}/g, meta.name || '')
-            .replace(/\{id_pelanggan\}/g, meta.id || '')
-            .replace(/\{tanggal\}/g, dateStr)
-            .replace(/\{jam\}/g, timeStr);
+        return resolveTemplatePlaceholders(text, meta.id);
     }
 
     function applyWhatsAppManualTemplate(key) {
